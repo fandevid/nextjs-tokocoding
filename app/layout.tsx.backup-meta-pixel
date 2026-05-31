@@ -1,0 +1,62 @@
+import type { Metadata, Viewport } from "next";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "TokoCoding - Jasa Pembuatan Website Profesional untuk UMKM",
+  description:
+    "TokoCoding menyediakan jasa pembuatan website profesional untuk UMKM. Website cepat, mudah, siap pakai, gratis hosting, integrasi WhatsApp, dan dioptimalkan untuk konversi iklan.",
+  keywords: [
+    "jasa pembuatan website",
+    "jasa website UMKM",
+    "landing page bisnis",
+    "custom website",
+    "TokoCoding",
+  ],
+  authors: [{ name: "TokoCoding" }],
+  robots: "index, follow",
+  openGraph: {
+    type: "website",
+    title: "TokoCoding - Jasa Pembuatan Website Profesional",
+    description:
+      "Website UMKM cepat, mudah, siap pakai. Gratis hosting, anti ribet, aman, super cepat, dan terintegrasi WhatsApp.",
+    images: [
+      {
+        url: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=1200&auto=format&fit=crop",
+        width: 1200,
+        height: 630,
+        alt: "TokoCoding - Jasa Pembuatan Website Profesional",
+      },
+    ],
+    locale: "id_ID",
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#16a34a",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="id">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet"
+        />
+        <link
+          rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        />
+      </head>
+      <body>{children}</body>
+    </html>
+  );
+}

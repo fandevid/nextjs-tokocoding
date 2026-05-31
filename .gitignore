@@ -1,26 +1,6 @@
-# dependencies
 node_modules
-
-# nextjs
 .next
 out
-
-# firebase
 .firebase
-
-# env
 .env
 .env.local
-.env.production
-
-# backup files
-*.bak
-*.broken
-*.backup*
-backup-*/
-
-# logs
-npm-debug.log*
-
-# OS
-.DS_Store

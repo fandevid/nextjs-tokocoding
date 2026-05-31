@@ -1,0 +1,144 @@
+import type { Metadata, Viewport } from "next";
+import Script from "next/script";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://tokoco.web.app"),
+  title: {
+    default:
+      "Toko Coding - Jasa Pembuatan Website Bisnis, Landing Page & Web UMKM",
+    template: "%s | Toko Coding",
+  },
+  description:
+    "Toko Coding adalah jasa pembuatan website bisnis, landing page UMKM, company profile, katalog produk, dan custom website. Website cepat, SEO friendly, mobile friendly, terhubung WhatsApp, dan siap untuk promosi iklan.",
+  keywords: [
+    "Toko Coding",
+    "TokoCoding",
+    "toko coding",
+    "jasa pembuatan website",
+    "jasa buat website",
+    "jasa bikin website",
+    "jasa website bisnis",
+    "jasa website UMKM",
+    "jasa landing page",
+    "jasa landing page UMKM",
+    "jasa web toko online",
+    "jasa website company profile",
+    "jasa website profesional",
+    "jasa website murah",
+    "jasa website cepat",
+    "jasa website SEO friendly",
+    "website untuk bisnis",
+    "website untuk UMKM",
+    "website untuk jualan online",
+    "buat website bisnis",
+    "buat landing page iklan",
+    "landing page WhatsApp",
+    "website bisnis WhatsApp",
+    "custom website Indonesia",
+    "jasa website Indonesia",
+  ],
+  authors: [{ name: "Toko Coding" }],
+  creator: "Toko Coding",
+  publisher: "Toko Coding",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  alternates: {
+    canonical: "https://tokoco.web.app",
+  },
+  openGraph: {
+    type: "website",
+    url: "https://tokoco.web.app",
+    siteName: "Toko Coding",
+    title:
+      "Toko Coding - Jasa Pembuatan Website Bisnis, Landing Page & Web UMKM",
+    description:
+      "Jasa pembuatan website bisnis, landing page UMKM, company profile, katalog produk, dan custom website. Cepat, mobile friendly, SEO basic, dan terhubung WhatsApp.",
+    images: [
+      {
+        url: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=1200&auto=format&fit=crop",
+        width: 1200,
+        height: 630,
+        alt: "Toko Coding - Jasa Pembuatan Website Bisnis dan UMKM",
+      },
+    ],
+    locale: "id_ID",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title:
+      "Toko Coding - Jasa Pembuatan Website Bisnis, Landing Page & Web UMKM",
+    description:
+      "Bikin website bisnis, landing page, company profile, dan custom website yang cepat, mobile friendly, SEO basic, dan siap promosi.",
+    images: [
+      "https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=1200&auto=format&fit=crop",
+    ],
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#16a34a",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="id">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet"
+        />
+        <link
+          rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        />
+      </head>
+
+      <body>
+        <Script id="meta-pixel" strategy="afterInteractive">
+          {`
+            !function(f,b,e,v,n,t,s)
+            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+            n.queue=[];t=b.createElement(e);t.async=!0;
+            t.src=v;s=b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t,s)}(window, document,'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+            fbq('init', '981536331084714');
+            fbq('track', 'PageView');
+          `}
+        </Script>
+
+        <noscript>
+          <img
+            height="1"
+            width="1"
+            style={{ display: "none" }}
+            src="https://www.facebook.com/tr?id=981536331084714&ev=PageView&noscript=1"
+            alt=""
+          />
+        </noscript>
+
+        {children}
+      </body>
+    </html>
+  );
+}
