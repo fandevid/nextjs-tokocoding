@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BersihIn — Laundry Kiloan & Express</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F4EF;
+    --white: #FFFFFF;
+    --ink: #1A1A1A;
+    --ink-soft: #4A4A4A;
+    --accent: #2D6A4F;
+    --accent-light: #D8F3DC;
+    --accent-mid: #74C69D;
+    --line: #E0DDD7;
+    --shadow: rgba(0,0,0,0.06);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(247,244,239,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    color: var(--ink);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .nav-logo span {
+    display: inline-block;
+    width: 28px; height: 28px;
+    background: var(--accent);
+    border-radius: 50%;
+    color: white;
+    font-size: 0.8rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  .nav-cta {
+    background: var(--ink);
+    color: white !important;
+    padding: 8px 20px;
+    border-radius: 100px;
+    font-size: 0.85rem !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--accent) !important; color: white !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    padding: 120px 5% 80px;
+    display: flex; align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-circle {
+    position: absolute;
+    width: 520px; height: 520px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    top: -80px; right: -120px;
+    opacity: 0.6;
+    animation: float 8s ease-in-out infinite;
+  }
+
+  .hero-bg-circle2 {
+    position: absolute;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: var(--accent-mid);
+    bottom: 60px; left: -60px;
+    opacity: 0.15;
+    animation: float 11s ease-in-out infinite reverse;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  .hero-content {
+    max-width: 580px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 6vw, 4.2rem);
+    line-height: 1.1;
+    margin-bottom: 20px;
+    color: var(--ink);
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero p {
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    line-height: 1.7;
+    margin-bottom: 36px;
+    max-width: 440px;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    display: flex; gap: 14px; flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 100px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(45,106,79,0.3);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(45,106,79,0.4);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    padding: 14px 28px;
+    border-radius: 100px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    border: 1.5px solid var(--line);
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--ink);
+    background: var(--white);
+  }
+
+  .hero-stats {
+    display: flex; gap: 32px; margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .stat-item {}
+
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    margin-top: 4px;
+  }
+
+  /* ── LAYANAN ── */
+  .section {
+    padding: 80px 5%;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  .section-sub {
+    font-size: 1rem;
+    color: var(--ink-soft);
+    font-weight: 300;
+    max-width: 440px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+
+  .service-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 32px 28px;
+    border: 1px solid var(--line);
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px var(--shadow);
+  }
+
+  .service-card:hover::after { transform: scaleX(1); }
+
+  .service-icon {
+    width: 48px; height: 48px;
+    background: var(--accent-light);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+  }
+
+  .service-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: var(--ink);
+  }
+
+  .service-desc {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    font-weight: 300;
+  }
+
+  .service-price {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  /* ── HOW IT WORKS ── */
+  .how-section {
+    background: var(--ink);
+    padding: 80px 5%;
+    color: white;
+  }
+
+  .how-section .section-label { color: var(--accent-mid); }
+  .how-section .section-title { color: white; }
+  .how-section .section-sub { color: rgba(255,255,255,0.6); }
+
+  .steps-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 32px;
+  }
+
+  .step-item {
+    position: relative;
+    padding-top: 16px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .step-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 3.5rem;
+    color: var(--accent-mid);
+    opacity: 0.4;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .step-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 8px;
+  }
+
+  .step-desc {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* ── HARGA ── */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 800px;
+  }
+
+  .price-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 32px 24px;
+    border: 1.5px solid var(--line);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+
+  .price-card.featured {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+
+  .price-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px var(--shadow);
+  }
+
+  .price-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--accent-light);
+    color: var(--accent);
+    padding: 4px 10px;
+    border-radius: 100px;
+    display: inline-block;
+    margin-bottom: 16px;
+  }
+
+  .price-card.featured .price-badge {
+    background: rgba(255,255,255,0.2);
+    color: white;
+  }
+
+  .price-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+  }
+
+  .price-card.featured .price-name { color: white; }
+
+  .price-amount {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    font-family: 'DM Serif Display', serif;
+  }
+
+  .price-card.featured .price-amount { color: white; }
+
+  .price-unit {
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    margin-bottom: 20px;
+  }
+
+  .price-card.featured .price-unit { color: rgba(255,255,255,0.7); }
+
+  .price-features {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .price-features li {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    display: flex; align-items: center; gap: 8px;
+    font-weight: 300;
+  }
+
+  .price-card.featured .price-features li { color: rgba(255,255,255,0.85); }
+
+  .price-features li::before {
+    content: '✓';
+    width: 18px; height: 18px;
+    background: var(--accent-light);
+    color: var(--accent);
+    border-radius: 50%;
+    font-size: 0.65rem;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .price-card.featured .price-features li::before {
+    background: rgba(255,255,255,0.2);
+    color: white;
+  }
+
+  .btn-order {
+    display: block;
+    text-align: center;
+    padding: 12px;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    text-decoration: none;
+    background: var(--ink);
+    color: white;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .btn-order:hover { background: var(--accent); transform: translateY(-1px); }
+
+  .price-card.featured .btn-order {
+    background: white;
+    color: var(--accent);
+  }
+
+  .price-card.featured .btn-order:hover {
+    background: var(--accent-light);
+  }
+
+  /* ── TESTIMONIAL ── */
+  .testi-section { background: var(--white); }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .testi-card {
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 28px;
+    border: 1px solid var(--line);
+  }
+
+  .testi-stars {
+    color: #F4B942;
+    font-size: 0.9rem;
+    margin-bottom: 14px;
+  }
+
+  .testi-text {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    line-height: 1.7;
+    font-style: italic;
+    margin-bottom: 18px;
+    font-weight: 300;
+  }
+
+  .testi-author {
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .testi-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .testi-name {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .testi-loc {
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+
+  /* ── CTA BOTTOM ── */
+  .cta-section {
+    padding: 80px 5%;
+    text-align: center;
+  }
+
+  .cta-box {
+    background: var(--accent);
+    border-radius: 28px;
+    padding: 64px 40px;
+    max-width: 640px;
+    margin: 0 auto;
+    color: white;
+  }
+
+  .cta-box h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    margin-bottom: 14px;
+  }
+
+  .cta-box p {
+    font-size: 0.95rem;
+    opacity: 0.8;
+    margin-bottom: 32px;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .btn-wa {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: white;
+    color: var(--accent);
+    padding: 14px 28px;
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+
+  .btn-wa:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.5);
+    padding: 28px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.82rem;
+  }
+
+  footer strong { color: white; font-family: 'DM Serif Display', serif; font-size: 1rem; }
+
+  .footer-links { display: flex; gap: 20px; }
+  .footer-links a { color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--accent-mid); }
+
+  /* ── MOBILE ── */
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .hero { padding-top: 100px; }
+    .hero-stats { gap: 20px; flex-wrap: wrap; }
+    footer { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <span>B</span>
+    BersihIn
+  </a>
+  <ul class="nav-links">
+    <li><a href="#layanan">Layanan</a></li>
+    <li><a href="#cara">Cara Kerja</a></li>
+    <li><a href="#harga">Harga</a></li>
+    <li><a href="#wa" class="nav-cta">Pesan Sekarang</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-circle"></div>
+  <div class="hero-bg-circle2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Layanan Laundry Terpercaya</div>
+    <h1>Bersih, Wangi, <em>Tepat Waktu.</em></h1>
+    <p>Laundry kiloan & express berkualitas, dijemput dan diantar langsung ke pintu rumahmu. Tanpa ribet, tanpa antri.</p>
+    <div class="hero-actions">
+      <a href="#wa" class="btn-primary">📲 Pesan via WhatsApp</a>
+      <a href="#layanan" class="btn-ghost">Lihat Layanan</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">1.200+</div>
+        <div class="stat-label">Pelanggan Puas</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">4 Jam</div>
+        <div class="stat-label">Layanan Express</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">4.9 ⭐</div>
+        <div class="stat-label">Rating Google</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LAYANAN -->
+<section class="section" id="layanan">
+  <div class="section-label">Layanan Kami</div>
+  <h2 class="section-title">Semua Kebutuhan Laundry,<br>Satu Tempat</h2>
+  <p class="section-sub">Dari cuci harian sampai pakaian spesial, kami tangani semuanya dengan cermat.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">👕</div>
+      <div class="service-name">Cuci Kiloan</div>
+      <div class="service-desc">Pakaian harian dicuci bersih dan rapi, siap dalam 1–2 hari kerja.</div>
+      <div class="service-price">Mulai Rp 7.000 / kg</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">⚡</div>
+      <div class="service-name">Express 4 Jam</div>
+      <div class="service-desc">Butuh cepat? Laundry express selesai dalam 4 jam, langsung diantar.</div>
+      <div class="service-price">Mulai Rp 12.000 / kg</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🛏️</div>
+      <div class="service-name">Cuci Bed Cover</div>
+      <div class="service-desc">Sprei, bed cover, dan bantal guling dicuci bersih tanpa merusak bahan.</div>
+      <div class="service-price">Mulai Rp 25.000 / pcs</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">👔</div>
+      <div class="service-name">Setrika Saja</div>
+      <div class="service-desc">Pakaian sudah dicuci tapi butuh disetrika rapi? Kami siap bantu.</div>
+      <div class="service-price">Mulai Rp 5.000 / kg</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="cara">
+  <div class="section-label">Cara Kerja</div>
+  <h2 class="section-title" style="color:white;">Simpel. Cukup 4 Langkah.</h2>
+  <p class="section-sub">Nggak perlu keluar rumah, kami yang datang ke kamu.</p>
+  <div class="steps-row">
+    <div class="step-item">
+      <div class="step-num">01</div>
+      <div class="step-title">Pesan via WhatsApp</div>
+      <div class="step-desc">Chat kami dengan alamat dan estimasi berat cucian kamu.</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">02</div>
+      <div class="step-title">Dijemput Gratis</div>
+      <div class="step-desc">Kurir kami jemput pakaian kotor langsung dari rumahmu.</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">03</div>
+      <div class="step-title">Diproses & Dikemas</div>
+      <div class="step-desc">Dicuci, dikeringkan, disetrika, dan dikemas rapi.</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">04</div>
+      <div class="step-title">Diantar ke Rumah</div>
+      <div class="step-desc">Pakaian bersih dikirim balik, bayar saat terima. Beres!</div>
+    </div>
+  </div>
+</section>
+
+<!-- HARGA -->
+<section class="section" id="harga">
+  <div class="section-label">Paket Harga</div>
+  <h2 class="section-title">Transparan,<br>Tanpa Biaya Tersembunyi</h2>
+  <p class="section-sub">Pilih paket sesuai kebutuhanmu. Semua sudah termasuk jemput & antar.</p>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="price-badge">Reguler</div>
+      <div class="price-name">Cuci Standar</div>
+      <div class="price-amount">Rp 7.000</div>
+      <div class="price-unit">per kilogram · selesai 2 hari</div>
+      <ul class="price-features">
+        <li>Cuci + keringkan</li>
+        <li>Setrika rapi</li>
+        <li>Jemput & antar gratis</li>
+        <li>Min. order 3 kg</li>
+      </ul>
+      <a href="#wa" class="btn-order">Pesan Sekarang</a>
+    </div>
+    <div class="price-card featured">
+      <div class="price-badge">⚡ Terlaris</div>
+      <div class="price-name">Express 4 Jam</div>
+      <div class="price-amount">Rp 12.000</div>
+      <div class="price-unit">per kilogram · selesai 4 jam</div>
+      <ul class="price-features">
+        <li>Cuci + keringkan cepat</li>
+        <li>Setrika rapi</li>
+        <li>Prioritas antrian</li>
+        <li>Jemput & antar gratis</li>
+      </ul>
+      <a href="#wa" class="btn-order">Pesan Sekarang</a>
+    </div>
+    <div class="price-card">
+      <div class="price-badge">Bulanan</div>
+      <div class="price-name">Langganan</div>
+      <div class="price-amount">Rp 180.000</div>
+      <div class="price-unit">per bulan · 30 kg kuota</div>
+      <ul class="price-features">
+        <li>30 kg/bulan</li>
+        <li>Prioritas penjemputan</li>
+        <li>Gratis express 2x/bulan</li>
+        <li>Hemat hingga 30%</li>
+      </ul>
+      <a href="#wa" class="btn-order">Pesan Sekarang</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONI -->
+<section class="section testi-section">
+  <div class="section-label">Testimoni</div>
+  <h2 class="section-title">Kata Mereka<br>yang Sudah Coba</h2>
+  <p class="section-sub">Ribuan pelanggan sudah percayakan cucian mereka ke BersihIn.</p>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Benar-benar praktis! Tinggal chat, cucian dijemput, terus balik udah bersih dan wangi. Nggak perlu ribet lagi."</div>
+      <div class="testi-author">
+        <div class="testi-avatar">A</div>
+        <div>
+          <div class="testi-name">Anisa R.</div>
+          <div class="testi-loc">Pelanggan Langganan</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Pernah butuh express karena besok meeting penting. Alhamdulillah selesai 4 jam, bajunya rapi banget. Recommended!"</div>
+      <div class="testi-author">
+        <div class="testi-avatar">D</div>
+        <div>
+          <div class="testi-name">Dimas K.</div>
+          <div class="testi-loc">Pelanggan Express</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Bed cover saya yang tebal pun dicuci dengan bersih. Harganya juga terjangkau, pelayanannya ramah. Pasti balik lagi!"</div>
+      <div class="testi-author">
+        <div class="testi-avatar">S</div>
+        <div>
+          <div class="testi-name">Siti M.</div>
+          <div class="testi-loc">Pelanggan Reguler</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="wa">
+  <div class="cta-box">
+    <h2>Siap Pakaian Bersih Tanpa Ribet?</h2>
+    <p>Hubungi kami sekarang via WhatsApp dan dapatkan diskon 20% untuk order pertama kamu!</p>
+    <a href="https://wa.me/6281234567890?text=Halo%20BersihIn!%20Saya%20mau%20pesan%20laundry." class="btn-wa" target="_blank">
+      <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.557 4.126 1.527 5.857L.057 23.82l6.086-1.595A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.374l-.36-.213-3.72.975.991-3.622-.233-.372A9.818 9.818 0 1112 21.818z"/></svg>
+      Chat WhatsApp Sekarang
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>BersihIn</strong>
+  <span>© 2025 BersihIn Laundry. Semua hak dilindungi.</span>
+  <div class="footer-links">
+    <a href="#">Instagram</a>
+    <a href="#">WhatsApp</a>
+    <a href="#">Lokasi</a>
+  </div>
+</footer>
+
+</body>
+</html>
